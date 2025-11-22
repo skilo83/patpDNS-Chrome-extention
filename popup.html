@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <!-- Favicons for Chrome extension popup (all sizes you have) -->
+  <link rel="icon" type="image/png" sizes="16x16"   href="assets/icon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32"   href="assets/icon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48"   href="assets/icon-48.png">
+  <link rel="icon" type="image/png" sizes="128x128" href="assets/icon-128.png">
+  <link rel="icon" type="image/png" sizes="256x256" href="assets/icon-256.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
+  
+  <style>
+    body{
+      width:340px;
+      padding:20px;
+      font-family:system-ui,-system-ui,sans-serif;
+      background:#000;
+      color:#fff;
+      margin:0;
+      position:relative;
+    }
+    .header{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:20px;
+    }
+    .header img{
+      width:32px;
+      height:32px;
+      image-rendering:pixelated; /* keeps crisp Urbit sigil look */
+    }
+    h1{
+      margin:0;
+      font-size:20px;
+      font-weight:600;
+      letter-spacing:0.5px;
+    }
+    .tabs{display:flex;margin-bottom:16px;gap:4px;}
+    .tab{
+      flex:1;padding:10px;text-align:center;cursor:pointer;
+      background:transparent;border:1px solid #333;color:#aaa;
+      transition:all .2s;font-size:14px;
+    }
+    .tab.active{
+      background:#00FFC8;color:#000;font-weight:bold;border-color:#00FFC8;
+    }
+    .content{
+      background:#111;color:#fff;padding:16px;border:1px solid #333;
+      min-height:140px;
+    }
+    input{width:100%;padding:12px;margin:8px 0;border:none;
+      background:#222;color:#fff;border-radius:4px;font-size:14px;
+      box-sizing:border-box;
+    }
+    input::placeholder{color:#666;}
+    button{
+      width:100%;padding:12px;margin:12px 0 0;border:none;
+      background:#00FFC8;color:#000;font-weight:bold;cursor:pointer;
+      border-radius:4px;font-size:14px;transition:background .2s;
+    }
+    button:hover{background:#00e6b8;}
+    #output{
+      margin-top:16px;padding:12px;background:#000;
+      border:1px solid #333;border-radius:4px;min-height:40px;
+      font-family:monospace;font-size:12px;white-space:pre-wrap;
+      color:#00FFC8;
+    }
+    .error{background:#330000;border-color:#600;color:#ff6666;}
+  </style>
+</head>
+<body>
+  <div class="header">
+    <!-- This will show your 32×32 icon perfectly crisp -->
+    <img src="assets/icon-32.png">
+    <h1>patpDNS</h1>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="generate">Generate</div>
+    <div class="tab" data-tab="resolve">Resolve</div>
+  </div>
+
+  <div id="generate" class="content">
+    <input type="text" id="ipInput" placeholder="Enter IP (e.g. 127.0.0.1)">
+    <button id="genBtn">Generate Patp</button>
+  </div>
+
+  <div id="resolve" class="content" style="display:none">
+    <input type="text" id="patpInput" placeholder="Enter patp (e.g. ~marzod-dozmed)">
+    <button id="resBtn">Resolve to IP</button>
+  </div>
+
+  <div id="output"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
